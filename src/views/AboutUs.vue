@@ -5,8 +5,7 @@ import SmallNavbar from '@/components/SmallNavbar.vue'
 </script>
 
 <template>
-  <div class="relative"><SmallNavbar /></div>
-  <div class="hidden lg:block"><NavBar></NavBar></div>
+  <NavBar />
 
   <div class="p-4 bg-[#1e1e1e] min-h-screen text-white">
     <section class="bg-about bg-contain bg-no-repeat bg-center bg-fixed mb-9">

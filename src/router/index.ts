@@ -36,4 +36,22 @@ const router = createRouter({
   ],
 })
 
+router.afterEach((to) => {
+  const pageTitles: Record<string, string> = {
+    home: 'راديو الشبابية | صوت الشباب الليبي',
+    about: 'عن راديو الشبابية',
+    Programs: 'برامجنا | راديو الشبابية',
+    News: 'آخر الأخبار | راديو الشبابية',
+    contact: 'تواصل معنا | راديو الشبابية',
+  }
+  document.title = pageTitles[String(to.name)] || 'راديو الشبابية'
+  let description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (!description) {
+    description = document.createElement('meta')
+    description.name = 'description'
+    document.head.appendChild(description)
+  }
+  description.content = 'راديو الشبابية، منصة إعلامية شبابية ليبية تقدم الأخبار والبرامج والمحتوى الهادف.'
+})
+
 export default router

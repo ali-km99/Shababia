@@ -1,7 +1,6 @@
 <template>
   <div class="bg-Rounds min-h-[100vh] bg-no-repeat bg-right-top md:bg-contain">
-    <div class="relative"><SmallNavbar /></div>
-    <div class="hidden lg:block"><NavBar></NavBar></div>
+    <NavBar />
     <div class="text-6xl text-white text-end pl-14 md:pt-44 mt-11" dir="rtl">
       <p>قناة <span class="text-primary">الشباب</span> ...</p>
       <p>بصوت <span class="text-primary">الشباب</span></p>
@@ -23,11 +22,9 @@
       <p>على إرث إعلامي يجمع الماضي بالحاضر، ويصنع المستقبل</p>
     </div>
 
-    <button
-      class="text-white h-14 w-36 ml-16 mt-4 bg-gradient-to-r from-primary to-[#4E1783] rounded-full"
-    >
-      استمع الأن
-    </button>
+    <a href="#radio-player" class="text-white h-14 w-36 ml-16 mt-4 bg-gradient-to-r from-primary to-[#4E1783] rounded-full inline-flex items-center justify-center text-decoration-none">
+      استمع الآن
+    </a>
 
     <div class="flex gap-3 items-center pl-8 pt-10">
       <a href="facebook.com"><img src="../assets/icons/insta.png" alt="" /></a>

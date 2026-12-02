@@ -1,20 +1,21 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+const open = ref(false)
+const links = [
+  { to: '/', label: 'الرئيسية' },
+  { to: '/Programs', label: 'برامجنا' },
+  { to: '/News', label: 'آخر الأخبار' },
+  { to: '/about', label: 'عن الشبابية' },
+  { to: '/contact', label: 'تواصل معنا' },
+]
+</script>
 <template>
-  <nav class="bg-[#3a3a3a]/[53%] backdrop-blur-md flex items-center justify-around h-[120px]">
-    <!-- <img class="w-14" src="../assets/imgs/logo.png" alt="" /> -->
-    <img class="w-14" src="../assets/imgs/newLogo.png" alt="" />
-    <div class="flex w-2/3 gap-20 text-white font-semibold font-cairo duration-300 text-lg">
-      <RouterLink to="/" class="hover:text-primary"> الصفحة الرئيسة </RouterLink>
-      <RouterLink to="/Programs" class="hover:text-primary duration-300"> برامجنا </RouterLink>
-      <RouterLink to="/about" class="hover:text-primary duration-300"> التأسيس </RouterLink>
-      <div class="hover:text-primary duration-300 relative cursor-not-allowed">
-        الأستماع المباشر
-        <span
-          class="absolute -top-4 -right-4 bg-red-500 text-white text-xs rounded-full px-2 font-Tajawal"
-          >قريباً</span
-        >
-      </div>
-      <RouterLink to="/News" class="hover:text-primary duration-300"> اخر الأخبار </RouterLink>
-      <RouterLink to="/contact" class="hover:text-primary duration-300"> تواصل معنا </RouterLink>
-    </div>
-  </nav>
+  <header class="site-header" dir="rtl">
+    <RouterLink to="/" class="brand" aria-label="راديو الشبابية - الرئيسية"><img src="../assets/imgs/newLogo.png" alt="راديو الشبابية" /></RouterLink>
+    <button class="menu-toggle" :aria-expanded="open" aria-label="القائمة" @click="open = !open"><span></span><span></span><span></span></button>
+    <nav class="site-nav" :class="{ 'is-open': open }" aria-label="التنقل الرئيسي">
+      <RouterLink v-for="item in links" :key="item.to" :to="item.to" @click="open = false">{{ item.label }}</RouterLink>
+      <a class="nav-listen" href="#radio-player" @click="open = false">استمع الآن <span>●</span></a>
+    </nav>
+  </header>
 </template>
