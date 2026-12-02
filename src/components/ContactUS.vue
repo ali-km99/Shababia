@@ -34,9 +34,9 @@
         </div>
         <p class="text-primary text-3xl text-center my-3 font-bold">Socials</p>
         <div class="flex gap-2 items-center">
-          <a href="facebook.com"><img src="../assets/icons/insta.png" alt="" /></a>
-          <a href="instagrm.com"><img src="../assets/icons/facebook.png" alt="" /></a>
-          <a href="youtube.com"><img src="../assets/icons/youtube.png" alt="" /></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/icons/facebook.png" alt="" /></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/icons/insta.png" alt="" /></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/icons/youtube.png" alt="" /></a>
         </div>
       </div>
     </div>

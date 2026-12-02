@@ -1,15 +1,12 @@
 <template>
-  <div class="relative"><SmallNavbar /></div>
-  <div class="hidden lg:block"><NavBar></NavBar></div>
+  <NavBar />
   <div
     v-if="newsModel"
-    :onclick="handleClick"
-    class="w-full h-screen backdrop-blur-sm absolute top-0 right-0 z-30"
+    @click.self="newsModel = false"
+    class="w-full min-h-screen backdrop-blur-sm fixed inset-0 z-30 overflow-y-auto"
   >
-    <div class="w-1/2 h-3/4 bg-black/80 mx-auto mt-[150px] rounded-lg relative">
-      <div class="w-9 h-9 p-2 rounded-full bg-slate-100 absolute -top-4 -right-4 cursor-pointer">
-        <img width="20px" src="../assets/icons/close.png" alt="" />
-      </div>
+    <div class="w-[min(92vw,760px)] min-h-[280px] bg-[#201c24] mx-auto mt-[8vh] mb-24 rounded-2xl relative border border-white/10 shadow-2xl" @click.stop>
+      <button type="button" class="w-10 h-10 rounded-full bg-white/10 absolute -top-3 -left-3 cursor-pointer text-white" aria-label="إغلاق" @click="newsModel = false">×</button>
       <div class="grid grid-cols-2">
         <div class="m-8 items-end flex flex-col">
           <div class="flex p-4">
@@ -153,8 +150,7 @@ const newsModel = ref(false)
 const selectedProgram = ref<program>()
 function handleClick(program: program) {
   selectedProgram.value = program
-  newsModel.value = !newsModel.value
-  console.log(`Title: ${program.category}`)
+  newsModel.value = true
 }
 // البرامج التجريبية
 const programs = ref([
@@ -249,8 +245,7 @@ const filteredPrograms = computed(() => {
 
 // برامج عشوائية
 const randomPrograms = computed(() => {
-  const shuffled = [...programs.value].sort(() => 0.5 - Math.random())
-  return shuffled.slice(0, 3)
+  return programs.value.slice(0, 3)
 })
 </script>
 

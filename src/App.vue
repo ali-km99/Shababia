@@ -26,7 +26,7 @@ onBeforeUnmount(() => audio.value?.pause())
 <template>
   <RouterView v-slot="{ Component }"><Transition name="page" mode="out-in"><component :is="Component" /></Transition></RouterView>
   <audio ref="audio" :src="configured ? RADIO_STREAM_URL : undefined" preload="none" @playing="onPlaying" @pause="onPause" @error="onError" />
-  <aside class="radio-player" dir="rtl" aria-label="مشغل راديو الشبابية">
+  <aside id="radio-player" class="radio-player" dir="rtl" aria-label="مشغل راديو الشبابية">
     <div class="radio-brand"><img src="./assets/imgs/newLogo.png" alt=""/><div><strong>راديو الشبابية</strong><span><i :class="{ active: status === 'LIVE' }"></i>{{ status === 'LIVE' ? 'LIVE' : status === 'CONNECTING' ? 'CONNECTING' : 'OFFLINE' }}</span></div></div>
     <button class="radio-toggle" @click="toggleRadio" :aria-label="playing ? 'إيقاف مؤقت' : 'استمع الآن'">{{ playing ? 'Ⅱ' : '▶' }}</button>
     <div class="radio-message">{{ configured ? (status === 'LIVE' ? 'أنت على الهواء مباشرة' : status === 'CONNECTING' ? 'جارٍ الاتصال بالبث…' : 'استمع إلى البث المباشر') : 'رابط البث سيضاف عند توفره' }}</div>

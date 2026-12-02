@@ -6,8 +6,7 @@ import SmallNavbar from '@/components/SmallNavbar.vue'
 </script>
 
 <template>
-  <div class="relative"><SmallNavbar /></div>
-  <div class="hidden lg:block"><NavBar></NavBar></div>
+  <NavBar />
   <section class="p-4 bg-[#1e1e1e] min-h-screen text-white">
     <ContactUS />
   </section>
